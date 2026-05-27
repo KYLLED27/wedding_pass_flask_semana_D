@@ -1,8 +1,8 @@
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "123",
-    "database": "eventos_db"
+    "password": "",
+    "database": "wedding_pass"
 }
 
 SECRET_KEY = "troque-esta-chave-em-producao"

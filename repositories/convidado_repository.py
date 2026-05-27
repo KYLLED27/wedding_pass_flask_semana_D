@@ -25,6 +25,19 @@ def buscar_por_id(id):
     
     return convidado
 
+def buscar_por_nome(nome):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM convidados WHERE nome = %s", (nome,))
+    convidado = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return convidado
+    
+
 def buscar_por_cpf(cpf, id_ignorar=None):
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)

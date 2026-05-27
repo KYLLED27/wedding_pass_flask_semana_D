@@ -1,6 +1,11 @@
 from repositories import convidado_repository
 from validators.convidado_validator import validar_convidado
 
+
+def buscar_por_nome_xd(nome):
+    return convidado_repository.buscar_por_nome(nome)
+
+
 def listar():
     return convidado_repository.listar_todos()
 
@@ -35,8 +40,8 @@ def atualizar(id, dados):
     if convidado_repository.buscar_por_cpf(dados["cpf"], id_ignorar=id):
         return None, ["CPF já cadastrado"], 409
     
-    atualizado = convidado_repository.buscar_por_id(id)
-    
+    atualizado = convidado_repository.atualizar(id, dados)
+
     return atualizado, None, 200
 
 def excluir(id):

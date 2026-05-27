@@ -5,10 +5,20 @@ from utils.decorators import token_required, admin_required, checkin_permission_
 
 convidado_bp = Blueprint("convidados", __name__)
 
+@convidado_bp.route("/convidados_nome/<string:nome>", methods=["GET"])
+def achar_por_nome(nome):
+    convidado = convidado_service.buscar_por_nome_xd(nome)
+
+    if not convidado:
+        return jsonify(error("Convidado não encontrado")), 404
+    
+    return jsonify(success(convidado))
+
+
 
 @convidado_bp.route("/convidados/<int:id>", methods=["GET"])
 @token_required
-def buscar():
+def buscar_por_id(usuario_logado, id):
     convidado = convidado_service.buscar(id)
     
     if not convidado:
@@ -35,7 +45,7 @@ def cadastrar(usuario_logado):
 @convidado_bp.route("/convidados/<int:id>", methods=["PUT"])
 @token_required
 @admin_required
-def atualizar(id):
+def atualizar(usuario_logado, id):
     dados = request.get_json()
     
     if not dados:
@@ -51,7 +61,7 @@ def atualizar(id):
 @convidado_bp.route("/convidados/<int:id>", methods=["DELETE"])
 @token_required
 @admin_required
-def excluir(id):
+def excluir(usuario_logado, id):
     ok, erros, status = convidado_service.excluir(id)
     
     if erros:
@@ -59,7 +69,7 @@ def excluir(id):
     
     return jsonify(success(None, "Convidado removido com sucesso"))
 
-@convidado_bp.route("/convidados/<int:id>", methods=["POST"])
+@convidado_bp.route("/checkin/<int:id>", methods=["POST"])
 @token_required
 @admin_required
 @checkin_permission_required
